@@ -2,7 +2,7 @@
  * LocalSlip plugin for LocalHelm.
  * LocalHelm hosts the LocalSlip Ports tab; this file calls the sibling board and plan/apply.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,29 +21,63 @@ const ACTIONS = new Set([
 	'claim',
 ]);
 
+/** A detached recipe that inherited the pipe would hold it open after the bridge exits. */
+const PIPE_GRACE_MS = 2000;
+
+/** Async so LocalHelm's server keeps answering other requests while the bridge runs. */
 function bridge(args = []) {
-	const result = spawnSync(
-		win ? 'pnpm.cmd' : 'pnpm',
-		['exec', 'tsx', 'scripts/localhelm-bridge.ts', ...args],
-		{ cwd: root, encoding: 'utf8', windowsHide: true, shell: win },
-	);
-	const stdout = result.stdout ?? '';
-	const stderr = (result.stderr ?? '').trim();
-	if (result.error) throw new Error(result.error.message);
-	const text = stdout.trim();
-	if (!text) throw new Error(stderr || `localslip bridge failed (exit ${result.status})`);
-	try {
-		return JSON.parse(text);
-	} catch {
-		throw new Error(stderr || `localslip bridge returned non-JSON:\n${text.slice(0, 400)}`);
-	}
+	return new Promise((resolve, reject) => {
+		const child = spawn(
+			win ? 'pnpm.cmd' : 'pnpm',
+			['exec', 'tsx', 'scripts/localhelm-bridge.ts', ...args],
+			{ cwd: root, windowsHide: true, shell: win },
+		);
+		let stdout = '';
+		let stderr = '';
+		let settled = false;
+		let grace;
+		child.stdout.setEncoding('utf8');
+		child.stderr.setEncoding('utf8');
+		child.stdout.on('data', (chunk) => {
+			stdout += chunk;
+		});
+		child.stderr.on('data', (chunk) => {
+			stderr += chunk;
+		});
+		const finish = (status) => {
+			if (settled) return;
+			settled = true;
+			clearTimeout(grace);
+			const text = stdout.trim();
+			const errText = stderr.trim();
+			if (!text) {
+				reject(new Error(errText || `localslip bridge failed (exit ${status})`));
+				return;
+			}
+			try {
+				resolve(JSON.parse(text));
+			} catch {
+				reject(new Error(errText || `localslip bridge returned non-JSON:\n${text.slice(0, 400)}`));
+			}
+		};
+		child.on('error', (err) => {
+			if (settled) return;
+			settled = true;
+			clearTimeout(grace);
+			reject(err);
+		});
+		child.on('exit', (status) => {
+			grace = setTimeout(() => finish(status), PIPE_GRACE_MS);
+		});
+		child.on('close', (status) => finish(status));
+	});
 }
 
 const plugin = {
 	id: 'localslip',
 	label: 'LocalSlip Ports',
 	async board() {
-		const boards = bridge();
+		const boards = await bridge();
 		if (!Array.isArray(boards)) throw new Error('localslip bridge did not return boards');
 		return boards;
 	},
