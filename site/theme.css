@@ -180,6 +180,47 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
+/* Demo controls. A picker chooses the example and a switch changes its state. Both sit on the
+ * demo they control, and neither is shaped like the main button. */
+.stage .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.stage .picker { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.0625rem; font-weight: 600; }
+.stage .picker select {
+	min-height: 48px; max-width: 100%; padding: 0 2.5rem 0 0.9rem; border: 2px solid currentColor; border-radius: var(--cta-radius, 6px);
+	background: transparent linear-gradient(45deg, transparent 50%, currentColor 50% 60%, transparent 60%) no-repeat right 1.25rem center / 0.5rem 0.4rem;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0);
+	background-position: right 1.4rem top 53%, right 1rem top 53%; background-size: 0.42rem 0.42rem; background-repeat: no-repeat;
+	color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.stage .picker option { background: #fff; color: #111; }
+.stage .switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: calc(var(--cta-radius, 6px) + 4px); background: var(--switch, rgba(0, 0, 0, 0.24)); }
+.stage .switch button { min-height: 44px; padding: 0.3rem 1.1rem; border: 0; border-radius: var(--cta-radius, 6px); background: transparent; color: var(--switch-ink, inherit); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; }
+.stage .switch button[aria-pressed='true'] { background: var(--switch-on, #fff); color: var(--switch-on-ink, #111); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+/* xFacts labels keep the width of a label. */
+.home-with-rail:has(.stage) > .xfacts-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)) !important; }
+
+/* Phones: one row of navigation, tables that keep readable columns, labels you swipe through. */
+@media (max-width: 40rem) {
+	.site-header .wrap { padding-block: 0.8rem 0.5rem; }
+	.site-nav { gap: 0 1.1rem; font-size: 1rem; }
+	.site-nav .nav-github .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.site-nav .nav-github { min-width: 32px; justify-content: flex-start; }
+	.site-footer .wrap, .site-footer .footer-end { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+	.site-footer :is(.footer-links, .footer-collections) { flex-wrap: wrap; gap: 0 1.25rem; justify-content: flex-start; }
+	.stage .demo-bar { align-items: stretch; }
+	.stage .demo-bar > * { flex: 1 1 100%; }
+	.stage .picker select { flex: 1; min-width: 0; }
+	.stage .switch { width: 100%; }
+	.prose pre, .prose pre code { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.prose pre { padding: 1rem; tab-size: 2; }
+	.prose :is(th, td) { padding-right: 1rem; }
+	.prose table:has(tr > :nth-child(4)) { display: block; overflow-x: auto; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td) { min-width: 8.5rem; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td):first-child { min-width: 7rem; }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) { display: flex !important; flex-flow: row nowrap !important; gap: 0.9rem; width: 100% !important; padding: 0 var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) > * { flex: 0 0 min(19rem, 84vw); scroll-snap-align: start; }
+}
+
 /* ---- This site only ---- */
 html body { font-weight: 500; }
 .prose :is(h2, h3) { letter-spacing: 0; }
@@ -192,18 +233,23 @@ html body { font-weight: 500; }
 .stage .cta { border-radius: 4px 30px 30px 4px; padding-right: 2.4rem; }
 .stage .boats { flex: 0 1 auto; width: min(790px, 56vw); height: auto; margin-right: -84px; filter: drop-shadow(0 30px 26px rgba(1, 28, 32, 0.6)); }
 .stage .dock { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.9rem var(--gutter) 2.4rem; background: #7b5636 repeating-linear-gradient(0deg, rgba(43, 24, 10, 0.5) 0 3px, transparent 3px 58px); }
-.stage .choose { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 0.875rem; font-size: 1.25rem; font-weight: 700; }
-.stage .choose > span, .stage .dock h2, .stage .dock .note { background: #2e1b0d; padding: 0.65rem 1rem; }
-.stage .choose button { min-height: 48px; padding: 0 1.4rem; border: 3px solid #f6ecd8; border-radius: 4px; background: #2e1b0d; color: #f6ecd8; font-size: 1.25rem; font-weight: 700; }
-.stage .choose button[aria-pressed='true'] { background: #f6ecd8; color: #2e1b0d; }
-.stage .rows { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
-.stage .rows > div { flex: 1 1 26rem; min-width: 0; }
-.stage .dock h2 { display: inline-block; margin: 0 0 0.6rem; padding: 0.4rem 0.75rem; font: 600 1.1875rem/1.3 var(--font-body); letter-spacing: 0; }
-.stage .berths { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.stage .berths li { flex: 1 1 11rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1.1rem 1rem; border: 10px solid #51341f; border-bottom-width: 14px; background: #0e4d52; color: #f6ecd8; }
-.stage .berths b { font-family: var(--font-display); font-size: 3.75rem; font-weight: 700; line-height: 1; }
-.stage .berths span { min-width: 74px; padding: 0.25rem 1.5rem 0.25rem 0.9rem; border-radius: 4px 26px 26px 4px; font-size: 1.55rem; font-weight: 600; line-height: 1.4; }
-.stage .notes { background: #f6ecd8; color: #1d1208; }
-.stage .shop { background: #c61f26; color: #fff; }
-.stage .dock .note { align-self: flex-start; font-size: 1.0625rem; }
+.stage .dock { --switch: #2e1b0d; --switch-on: #f6ecd8; --switch-on-ink: #1d1208; align-items: flex-start; }
+.stage .dock h2 { max-width: 34rem; padding: 0.8rem 1rem; background: #2e1b0d; font-family: var(--font-body); font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.stage .switch button { min-height: 52px; font-size: 1.25rem; font-weight: 700; }
+.stage .rows { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem clamp(12px, 3vw, 48px); }
+.stage .rows h3 { display: inline-block; margin-bottom: 0.6rem; padding: 0.4rem 0.75rem; background: #2e1b0d; font: 700 1.1875rem/1.3 var(--font-body); }
+.stage .tab { overflow: hidden; border-radius: 10px; background: #f6ecd8; color: #1d1208; box-shadow: 0 14px 20px rgba(30, 14, 4, 0.5); }
+.stage .tab .url { margin: 12px 12px 0; padding: 0.35rem 0.9rem; border-radius: 6px; background: #fff; color: #3c3226; font-size: 1.125rem; font-weight: 600; }
+.stage .tab .app { padding: 1rem 1.4rem 0; font-family: var(--font-display); font-size: clamp(3.2rem, 8vw, 6rem); font-weight: 800; line-height: 1; text-transform: uppercase; }
+.stage .tab .verdict { padding: 0.4rem 1.4rem 1.3rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.stage .tab.shop { background: #c61f26; color: #fff; }
+.stage .dock .note { padding: 0.65rem 1rem; background: #2e1b0d; font-size: 1.0625rem; }
 @media (max-width: 62rem) { .stage .boats { width: 108%; margin: 0 -8% 0 0; } }
+@media (max-width: 40rem) {
+	.stage .rows { gap: 0.75rem; }
+	.stage .rows h3 { font-size: 1rem; padding: 0.3rem 0.55rem; }
+	.stage .tab .url { margin: 8px 8px 0; padding: 0.3rem 0.5rem; font-size: 0.95rem; }
+	.stage .tab .app { padding: 0.75rem 0.75rem 0; font-size: 2.7rem; }
+	.stage .tab .verdict { min-height: 6.2rem; padding: 0.35rem 0.75rem 0.9rem; font-size: 1.0625rem; }
+	.stage .dock h2 { font-size: 1.25rem; }
+}

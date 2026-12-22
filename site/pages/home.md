@@ -12,21 +12,18 @@ description: "When development apps start in a different order, their URLs shoul
 </div>
 <img class="boats" src="/art/slips.webp" alt="Two boats in wooden slips numbered 5173 and 5174" width="1200" height="876">
 </div>
-<div class="dock">
-<div class="choose">
-<span>Which app starts first today?</span>
-<button type="button" data-set="notes" aria-pressed="false">notes</button>
-<button type="button" data-set="shop" aria-pressed="true">shop</button>
-</div>
+<div class="dock" data-demo="first=shop">
+<h2>You bookmarked your notes app at localhost:5173. Today, which app do you start first?</h2>
+<div class="switch" role="group" aria-label="Which app starts first"><button type="button" data-set="first=notes" aria-pressed="false">Notes first</button><button type="button" data-set="first=shop" aria-pressed="true">Shop first</button></div>
 <div class="rows" aria-live="polite">
 <div>
-<h2>Without LocalSlip</h2>
-<ul class="berths" data-when="shop"><li><b>5173</b> <span class="shop">shop</span></li><li><b>5174</b> <span class="notes">notes</span></li></ul>
-<ul class="berths" data-when="notes" hidden><li><b>5173</b> <span class="notes">notes</span></li><li><b>5174</b> <span class="shop">shop</span></li></ul>
+<h3>Without LocalSlip</h3>
+<div class="tab shop" data-show="first=shop"><p class="url">localhost:5173</p><p class="app">Shop</p><p class="verdict">Wrong app. Shop took the port because it started first.</p></div>
+<div class="tab notes" data-show="first=notes" hidden><p class="url">localhost:5173</p><p class="app">Notes</p><p class="verdict">Right app, but only because it started first.</p></div>
 </div>
 <div>
-<h2>With LocalSlip</h2>
-<ul class="berths"><li><b>5173</b> <span class="notes">notes</span></li><li><b>5174</b> <span class="shop">shop</span></li></ul>
+<h3>With LocalSlip</h3>
+<div class="tab notes"><p class="url">localhost:5173</p><p class="app">Notes</p><p class="verdict">Right app, whichever starts first.</p></div>
 </div>
 </div>
 <p class="note">Example assignments. The app must read its claim before it starts.</p>
@@ -82,4 +79,4 @@ After you install, `localslip serve` listens on all interfaces. The lease table 
 
 [Docs](/docs) · [Install](/install) · [LocalHelm](https://localhelm.dev)
 
-<script src="/scene.js" defer></script>
+<script src="/demo.js" defer></script>
