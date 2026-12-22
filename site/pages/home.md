@@ -3,7 +3,35 @@ title: "Keep each app at the port you expect."
 description: "When development apps start in a different order, their URLs should not swap. LocalSlip assigns a port to a name, and your app integration reads that assignment before starting."
 ---
 
-<section class="value-hero" aria-label="LocalSlip overview"><div class="value-intro"><p class="value-kind">Named local port registry and CLI</p><h1>Keep each app at the port you expect.</h1><p class="value-lede">When development apps start in a different order, their URLs should not swap. LocalSlip assigns a port to a name, and your app integration reads that assignment before starting.</p><div class="cta-row"><a class="cta cta-primary" href="/install">Install LocalSlip</a><a class="cta cta-secondary" href="#claim-a-port-then-make-the-app-read-it">Wire a first app</a></div><p class="value-limit">A claim does not start or reconfigure the app. Connect the integration, start the app, and confirm the printed URL.</p></div><figure class="value-proof"><figcaption>Illustrative example</figcaption><p><strong>Starting point</strong><br>Today: notes gets 5173, shop gets 5174. Tomorrow they start in reverse order.</p><div class="value-result"><p><strong>What you get</strong><br>Named claims: <code>notes → 5173</code>, <code>shop → 5174</code>.</p></div><p>Apps that read their claims use the intended port regardless of startup order.</p><p class="value-note">Illustrative assignments. The app must read the claim in its configuration.</p></figure></section>
+<section class="stage" data-scene="shop" aria-label="LocalSlip overview">
+<div class="water">
+<div class="copy">
+<h1>Keep each app at the port you expect.</h1>
+<p class="lede">When development apps start in a different order, their URLs should not swap. LocalSlip assigns a port to a name, and your app integration reads that assignment before starting.</p>
+<a class="cta" href="/install">Install LocalSlip</a>
+</div>
+<img class="boats" src="/art/slips.webp" alt="Two boats in wooden slips numbered 5173 and 5174" width="1200" height="876">
+</div>
+<div class="dock">
+<div class="choose">
+<span>Which app starts first today?</span>
+<button type="button" data-set="notes" aria-pressed="false">notes</button>
+<button type="button" data-set="shop" aria-pressed="true">shop</button>
+</div>
+<div class="rows" aria-live="polite">
+<div>
+<h2>Without LocalSlip</h2>
+<ul class="berths" data-when="shop"><li><b>5173</b> <span class="shop">shop</span></li><li><b>5174</b> <span class="notes">notes</span></li></ul>
+<ul class="berths" data-when="notes" hidden><li><b>5173</b> <span class="notes">notes</span></li><li><b>5174</b> <span class="shop">shop</span></li></ul>
+</div>
+<div>
+<h2>With LocalSlip</h2>
+<ul class="berths"><li><b>5173</b> <span class="notes">notes</span></li><li><b>5174</b> <span class="shop">shop</span></li></ul>
+</div>
+</div>
+<p class="note">Example assignments. The app must read its claim before it starts.</p>
+</div>
+</section>
 
 ## Claim a port, then make the app read it
 
@@ -53,3 +81,5 @@ A claim records loopback (`127.0.0.1`) unless you pass `--lan`. `--lan` stores b
 After you install, `localslip serve` listens on all interfaces. The lease table is `http://127.0.0.1:54321`. A Tailscale or LAN address shows the visitor tiles.
 
 [Docs](/docs) · [Install](/install) · [LocalHelm](https://localhelm.dev)
+
+<script src="/scene.js" defer></script>

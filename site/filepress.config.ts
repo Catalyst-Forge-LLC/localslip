@@ -7,11 +7,10 @@ export default defineFilepressConfig({
 	author: 'Catalyst Forge, LLC',
 	tagline: 'A named registry for local ports.',
 	lede: "Named local port registry and CLI",
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
 	homePage: 'home',
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Docs', href: '/docs' },
 		{ label: 'Notes', href: '/writing' },
 		{ label: 'Install', href: '/install' },
